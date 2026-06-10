@@ -74,11 +74,17 @@ static void test_height(void)
 
 static void test_delete(void)
 {
-  // There is a duplicate 16 to mess with you.
-  int arr[] = {12, 4, 5, 16, 14, 16, 17, 15, 9, 8, 7};
+  int arr[] = {12, 4, 5, 16, 14, 17, 15, 9, 8, 7};
   int n = sizeof(arr)/sizeof(*arr);
   tree = tree_from_arr(n, arr);
   TEST_ASSERT_NOT_NULL_MESSAGE(tree, "singelton tree should not be NULL!");
+  // Double and triple insert some element from arr, to test that `tree_delete' handles duplicates.
+  for (int i=n/3; i < n; i++) {
+    tree_insert(&tree, arr[i]);
+  }
+  for (int i=2*n/3; i < n; i++) {
+    tree_insert(&tree, arr[i]);
+  }
   for (int i=0; i < n; i++) {
     TEST_ASSERT_TRUE_MESSAGE(tree_member(tree, arr[i]), "Value from array not found in tree!");
     tree_delete(&tree, arr[i]);
