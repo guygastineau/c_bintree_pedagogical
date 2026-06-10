@@ -20,12 +20,17 @@ Tree *tree_singleton(int x)
   return tree;
 }
 
-// Invariant assume tree and subtree are not NULL.
+// Invariant assume tree is not NULL.
 static void insert_subtree(Tree **tree, Tree *subtree)
 {
   if (*tree == NULL) {
     *tree = subtree;
-  } else if ((*tree)->x - subtree->x < 0) {
+    return;
+  }
+  if (subtree == NULL) {
+    return;
+  }
+  if ((*tree)->x - subtree->x < 0) {
     // subtree root is greater.
     insert_subtree(&(*tree)->right, subtree);
   } else {
@@ -61,6 +66,7 @@ int tree_delete(Tree **tree, int x)
     // We favor the left side, but it shouldn't really matter.
     Tree *to_delete = *tree;
     *tree = to_delete->left;
+
     insert_subtree(tree, to_delete->right);
     free(to_delete);
     // Handle case of multiple entries.
