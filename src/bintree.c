@@ -63,7 +63,8 @@ int tree_delete(Tree **tree, int x)
     *tree = to_delete->left;
     insert_subtree(tree, to_delete->right);
     free(to_delete);
-    return 0;
+    // Handle case of multiple entries.
+    return tree_delete(tree, x);
   } else if (cmp < 0) {
     // x is greater
     return tree_delete(&(*tree)->right, x);
