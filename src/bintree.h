@@ -20,10 +20,7 @@ bool tree_member(Tree *tree, int x);
 int tree_size(Tree *tree);
 // The height of the tallest branch in `tree'.
 int tree_height(Tree *tree);
-// Returns how many elements were written to `arr', or a negative number
-// indicates the output array was smaller than the total elements of `tree'.
-// In this case, the absolute value of the return value is the number of elements
-// remaining unwritten to the buffer.
+// Returns how many elements were written to `arr'.
 int tree_asc_array(Tree *tree, int n, int arr[n]);
 // Destroy the entire `tree' (free all of the memory correctly).
 void tree_destroy(Tree *tree);
