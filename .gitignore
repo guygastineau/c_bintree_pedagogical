@@ -1,0 +1,12 @@
+# Binaries
+bintree
+/bin/
+
+*.o
+*.a
+*.out
+
+# For Emacs
+*~
+\#*\#
+.\#*
